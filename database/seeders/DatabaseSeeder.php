@@ -1,0 +1,17 @@
+<?php
+
+namespace Database\Seeders;
+
+use Illuminate\Database\Seeder;
+
+class DatabaseSeeder extends Seeder
+{
+    s database.
+    public function run(): void
+    {
+        $this->call([
+            ProductSeeder::class,
+            AdminSeeder::class,
+        ]);
+    }
+}

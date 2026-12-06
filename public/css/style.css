@@ -1,0 +1,751 @@
+/* ==========================================================================
+   GEBLINKS — public/css/style.css
+   Daftar isi:
+   1. Warna & tema      6. Produk (kartu, pagination)
+   2. Dasar             7. Halaman Tentang
+   3. Header            8. Lokasi & footer
+   4. Tombol & ikon     9. Popup produk & WhatsApp
+   5. Hero & section   10. Responsif
+   ========================================================================== */
+
+
+/* 1. WARNA & TEMA
+   ========================================================================== */
+:root {
+    --bg: #f4f8ee;
+    --card: #ffffff;
+    --ink: #27321f;
+    --mute: #5d6b52;
+    --matcha: #8fae5f;
+    --matcha-d: #52703a;
+    --matcha-l: #dfeacb;
+    --pink: #f08fb4;
+    --pink-d: #c24b7c;
+    --pink-l: #fde3ee;
+    --line: #d9e4c8;
+}
+
+/* Mode gelap otomatis mengikuti pengaturan perangkat */
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+        --bg: #171d12;
+        --card: #212a1a;
+        --ink: #eef4e4;
+        --mute: #a9b99a;
+        --matcha-d: #b4d487;
+        --matcha-l: #2e3b21;
+        --pink-d: #f6a9c7;
+        --pink-l: #3a2230;
+        --line: #34432a;
+    }
+}
+
+/* Mode gelap manual (data-theme="dark" pada <html>) */
+:root[data-theme="dark"] {
+    --bg: #171d12;
+    --card: #212a1a;
+    --ink: #eef4e4;
+    --mute: #a9b99a;
+    --matcha-d: #b4d487;
+    --matcha-l: #2e3b21;
+    --pink-d: #f6a9c7;
+    --pink-l: #3a2230;
+    --line: #34432a;
+}
+
+
+/* 2. DASAR
+   ========================================================================== */
+html {
+    box-sizing: border-box;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    scroll-padding-top: env(safe-area-inset-top, 0px);
+    scroll-behavior: smooth;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: inherit;
+}
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 400 16px/1.6 "DM Sans", system-ui, sans-serif;
+}
+
+h1,
+h2,
+h3 {
+    margin: 0;
+    font-family: "Bricolage Grotesque", "DM Sans", system-ui, sans-serif;
+    line-height: 1.1;
+}
+
+a {
+    color: inherit;
+}
+
+:focus-visible {
+    outline: 3px solid var(--pink);
+    outline-offset: 2px;
+}
+
+.wrap {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.h1s {
+    font-size: clamp(2.2rem, 5vw, 3.6rem);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+}
+
+
+/* 3. HEADER
+   ========================================================================== */
+header {
+    position: sticky;
+    top: env(safe-area-inset-top, 0px);
+    z-index: 20;
+    background: color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+}
+
+.nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 64px;
+}
+
+.nav img {
+    display: block;
+    height: 40px;
+    width: auto;
+}
+
+.nav nav {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    font-weight: 500;
+}
+
+.nav nav a {
+    text-decoration: none;
+}
+
+.nav nav a:hover {
+    color: var(--pink-d);
+}
+
+.nav nav a.on {
+    color: var(--pink-d);
+    font-weight: 700;
+}
+
+
+/* 4. TOMBOL & IKON SOSIAL MEDIA
+   ========================================================================== */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border: 0;
+    border-radius: 999px;
+    padding: 13px 24px;
+    font: 700 1rem "DM Sans", sans-serif;
+    text-decoration: none;
+    cursor: pointer;
+    transition: transform 0.15s, background 0.2s;
+}
+
+.btn:active {
+    transform: scale(0.97);
+}
+
+.btn-p {
+    background: var(--matcha-d);
+    color: #fff;
+}
+
+.btn-p:hover {
+    background: #3f5a2c;
+}
+
+.btn-k {
+    background: var(--pink);
+    color: #3b1021;
+}
+
+.btn-k:hover {
+    background: #f37fab;
+}
+
+.btn-o {
+    background: transparent;
+    border: 2px solid var(--matcha-d);
+    color: var(--matcha-d);
+}
+
+.soc {
+    display: flex;
+    gap: 10px;
+}
+
+.soc a {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--matcha-l);
+    color: var(--matcha-d);
+    transition: 0.2s;
+}
+
+.soc a:hover {
+    background: var(--pink);
+    color: #fff;
+}
+
+.soc svg {
+    width: 20px;
+    height: 20px;
+    fill: currentColor;
+}
+
+
+/* 5. HERO & SECTION
+   ========================================================================== */
+.hero {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 40px;
+    align-items: center;
+    padding: 56px 0 40px;
+}
+
+.hero h1 {
+    font-size: clamp(2.4rem, 5.5vw, 4.2rem);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+}
+
+.hero p {
+    max-width: 46ch;
+    margin: 18px 0 26px;
+    font-size: 1.125rem;
+    color: var(--mute);
+}
+
+.hero-art {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 1;
+    padding: 12%;
+    background: linear-gradient(135deg, var(--pink-l), var(--matcha-l));
+    border-radius: 42% 58% 55% 45% / 50% 45% 55% 50%;
+}
+
+.hero-art img {
+    width: 100%;
+    height: auto;
+}
+
+.sec {
+    padding: 40px 0 64px;
+}
+
+.sec-h {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 26px;
+}
+
+.sec-h h2 {
+    font-size: clamp(1.7rem, 3.5vw, 2.4rem);
+}
+
+.sec-h p {
+    margin: 6px 0 0;
+    color: var(--mute);
+}
+
+.page-top {
+    padding-top: 44px;
+}
+
+.page-top .sec-h p {
+    margin: 8px 0 0;
+    color: var(--mute);
+}
+
+
+/* 6. PRODUK (KARTU & PAGINATION)
+   ========================================================================== */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 18px;
+}
+
+.card {
+    padding: 12px 12px 16px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    text-align: left;
+    font: inherit;
+    color: inherit;
+    cursor: pointer;
+    transition: transform 0.2s, border-color 0.2s;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+    border-color: var(--pink);
+}
+
+.card h3 {
+    font-size: 1.02rem;
+    font-weight: 700;
+}
+
+.card small {
+    display: block;
+    margin: 2px 0 8px;
+    color: var(--mute);
+}
+
+.thumb {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 1;
+    margin-bottom: 12px;
+    border-radius: 14px;
+    font-size: 3.6rem;
+}
+
+.thumb img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: inherit;
+}
+
+.price {
+    font-weight: 700;
+    color: var(--pink-d);
+}
+
+.more {
+    display: flex;
+    justify-content: center;
+    margin-top: 28px;
+}
+
+.pager {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 32px;
+}
+
+.pg {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 42px;
+    height: 42px;
+    padding: 0 16px;
+    background: var(--card);
+    border: 2px solid var(--line);
+    border-radius: 999px;
+    color: var(--ink);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+a.pg:hover {
+    border-color: var(--pink);
+    color: var(--pink-d);
+}
+
+.pg.now {
+    background: var(--matcha-d);
+    border-color: var(--matcha-d);
+    color: #fff;
+}
+
+.pg.off {
+    opacity: 0.45;
+}
+
+
+/* 7. HALAMAN TENTANG
+   ========================================================================== */
+.chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.chip {
+    padding: 8px 18px;
+    background: var(--matcha-l);
+    border-radius: 999px;
+    color: var(--matcha-d);
+    font-weight: 700;
+}
+
+.chip:nth-child(even) {
+    background: var(--pink-l);
+    color: var(--pink-d);
+}
+
+.vals {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.val {
+    padding: 24px;
+    border-radius: 20px;
+}
+
+.val.pink {
+    background: var(--pink-l);
+}
+
+.val.matcha {
+    background: var(--matcha-l);
+}
+
+.val h3 {
+    margin-bottom: 8px;
+    font-size: 1.2rem;
+}
+
+.val p {
+    margin: 0;
+    color: var(--mute);
+}
+
+.steps {
+    display: grid;
+    gap: 12px;
+    max-width: 62ch;
+    margin: 0;
+    padding-left: 22px;
+    color: var(--mute);
+}
+
+.steps b {
+    color: var(--ink);
+}
+
+.contact p {
+    margin: 0 0 8px;
+}
+
+.contact .soc {
+    margin-top: 14px;
+}
+
+
+/* 8. LOKASI & FOOTER
+   ========================================================================== */
+.visit {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 24px;
+    align-items: center;
+    margin-bottom: 64px;
+    padding: 34px;
+    background: var(--matcha-l);
+    border-radius: 28px;
+}
+
+.visit h2 {
+    margin-bottom: 6px;
+    font-size: 1.8rem;
+}
+
+.visit p {
+    margin: 0;
+    color: var(--mute);
+}
+
+.visit .acts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+footer {
+    padding: 28px 0 90px;
+    border-top: 1px solid var(--line);
+}
+
+.foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    color: var(--mute);
+    font-size: 0.95rem;
+}
+
+.foot img {
+    display: block;
+    height: 34px;
+}
+
+
+/* 9. POPUP PRODUK & WHATSAPP
+   ========================================================================== */
+@keyframes pop {
+    from {
+        transform: scale(0.94);
+        opacity: 0;
+    }
+    to {
+        transform: none;
+        opacity: 1;
+    }
+}
+
+/* Popup detail produk */
+.ov {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    background: rgba(30, 40, 22, 0.55);
+}
+
+.ov.on {
+    display: flex;
+}
+
+.modal {
+    position: relative;
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    width: 100%;
+    max-width: 760px;
+    max-height: 92vh;
+    overflow: auto;
+    background: var(--card);
+    border-radius: 26px;
+    animation: pop 0.22s ease-out;
+}
+
+.modal .thumb {
+    height: 100%;
+    min-height: 260px;
+    aspect-ratio: auto;
+    margin: 0;
+    border-radius: 26px 0 0 26px;
+    font-size: 7rem;
+}
+
+.modal .thumb img {
+    border-radius: 26px 0 0 26px;
+}
+
+.mb {
+    padding: 28px 26px 26px;
+}
+
+.mb h2 {
+    margin-bottom: 6px;
+    font-size: 1.7rem;
+}
+
+.mb .price {
+    display: block;
+    margin: 6px 0 12px;
+    font-size: 1.35rem;
+}
+
+.mb ul {
+    margin: 12px 0 20px;
+    padding-left: 20px;
+    color: var(--mute);
+}
+
+.mb .acts {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.x {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 38px;
+    height: 38px;
+    border: 0;
+    border-radius: 50%;
+    background: var(--card);
+    color: var(--ink);
+    font-size: 1.4rem;
+    line-height: 1;
+    cursor: pointer;
+    box-shadow: 0 1px 6px rgba(0, 0, 0, 0.18);
+}
+
+/* Tombol & popup WhatsApp */
+.wa {
+    position: fixed;
+    right: max(18px, env(safe-area-inset-right, 0px));
+    bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+    z-index: 40;
+}
+
+.wa-b {
+    display: grid;
+    place-items: center;
+    width: 60px;
+    height: 60px;
+    border: 0;
+    border-radius: 50%;
+    background: #25d366;
+    color: #fff;
+    cursor: pointer;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+}
+
+.wa-b svg {
+    width: 32px;
+    height: 32px;
+    fill: #fff;
+}
+
+.wa-p {
+    position: absolute;
+    right: 0;
+    bottom: 74px;
+    display: none;
+    width: 290px;
+    padding: 18px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.22);
+}
+
+.wa-p.on {
+    display: block;
+    animation: pop 0.2s ease-out;
+}
+
+.wa-p h3 {
+    font-size: 1.15rem;
+}
+
+.wa-p p {
+    margin: 6px 0 14px;
+    color: var(--mute);
+    font-size: 0.95rem;
+}
+
+.wa-p .btn {
+    width: 100%;
+    justify-content: center;
+    background: #25d366;
+    color: #0b3a1c;
+}
+
+
+/* 10. RESPONSIF
+   (taruh paling bawah supaya bisa menimpa aturan di atas)
+   ========================================================================== */
+
+/* Tablet */
+@media (max-width: 1000px) {
+    .grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+/* HP */
+@media (max-width: 720px) {
+    .nav nav {
+        gap: 12px;
+        font-size: 0.9rem;
+    }
+
+    .nav nav .soc {
+        display: none;
+    }
+
+    .hero {
+        grid-template-columns: 1fr;
+        padding-top: 32px;
+    }
+
+    .hero-art {
+        order: -1;
+        max-width: 300px;
+        margin: 0 auto;
+    }
+
+    .grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+
+    .vals {
+        grid-template-columns: 1fr;
+    }
+
+    .visit {
+        grid-template-columns: 1fr;
+        padding: 24px;
+    }
+
+    .modal {
+        grid-template-columns: 1fr;
+    }
+
+    .modal .thumb {
+        min-height: 170px;
+        border-radius: 26px 26px 0 0;
+        font-size: 5rem;
+    }
+
+    .modal .thumb img {
+        border-radius: 26px 26px 0 0;
+    }
+}
+
+/* Hormati pengguna yang mematikan animasi di perangkatnya */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+}
