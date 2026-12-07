@@ -10,13 +10,11 @@ use Illuminate\Support\Facades\Hash;
 class AuthController extends Controller
 {
     public function showLogin(Request $request)
-    {
-        if ($request->session()->has('admin_id')) {
-            return redirect()->route('admin.dashboard');
-        }
+{
+    $request->session()->forget(['admin_id', 'admin_name']);
 
-        return view('admin.auth.login');
-    }
+    return view('admin.auth.login');
+}
 
     public function login(Request $request)
     {

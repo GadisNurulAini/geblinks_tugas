@@ -21,7 +21,7 @@
                 <a class="t {{ request()->routeIs('home') ? 'on' : '' }}" href="{{ route('home') }}">Beranda</a>
                 <a class="t {{ request()->routeIs('about') ? 'on' : '' }}" href="{{ route('about') }}">Tentang</a>
                 <a class="t {{ request()->routeIs('products.index') ? 'on' : '' }}" href="{{ route('products.index') }}">Produk</a>
-                <a class="t" href="{{ url('/admin') }}">Admin</a>                
+                                
                 <div class="soc">@include('partials.socials')</div>
             </nav>
         </div>

@@ -15,26 +15,12 @@ class ProductController extends Controller
     private function rules(?Product $product = null): array
     {
         return [
-            'name' => ['required', 'string', 'max:100',
-            Rule::unique('products', 'name')->ignore($product?->id)],
+            'name'     => ['required', 'string', 'max:100',
+                        Rule::unique('products', 'name')->ignore($product?->id)],
             'category' => 'required|string|max:50',
-            'price' => 'required|integer|min:0',
-            'summary' => 'required|string|max:200',
-            'description' => 'required|string',
-            'features' => 'nullable|string',
-            'color' => 'required|in:pink,matcha',
-            'tokopedia_url'=> 'nullable|url|max:255',
-            'image' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
+            'price'    => 'required|integer|min:0',
+            'image'    => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
         ];
-    }
-
-    private function prepare(array $data): array
-    {
-        $lines = preg_split('/\R/', $data['features'] ?? '');
-        $data['features'] = array_values(array_filter(array_map('trim', $lines)));
-        unset($data['image']);
-
-        return $data;
     }
 
     private function saveImage(Request $request, Product $product): void
@@ -74,8 +60,17 @@ class ProductController extends Controller
 
     public function store(Request $request)
     {
-        $data = $this->prepare($request->validate($this->rules()));
+        $data = $request->validate($this->rules());
+        unset($data['image']);
+
         $data['slug'] = Str::slug($data['name']);
+
+        // Nilai bawaan untuk kolom yang tidak ada di form
+        $data['summary']     = $data['category'];
+        $data['description'] = 'Produk ' . $data['name'];
+        $data['features']    = [];
+        $data['color']       = 'pink';
+        $data['emoji']       = '💗';
 
         $product = Product::create($data);
         $this->saveImage($request, $product);
@@ -90,9 +85,10 @@ class ProductController extends Controller
 
     public function update(Request $request, Product $product)
     {
-        $data = $this->prepare($request->validate($this->rules($product)));
+        $data = $request->validate($this->rules($product));
+        unset($data['image']);
 
-        $product->update($data);
+        $product->update($data); // slug dan kolom lain tidak diubah
         $this->saveImage($request, $product);
 
         return redirect()->route('admin.products.index')->with('success', 'Produk berhasil diubah.');

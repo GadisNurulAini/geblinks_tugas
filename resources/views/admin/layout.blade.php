@@ -9,18 +9,20 @@
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#141c14;        
-  --side:#101710;      
-  --card:#1c281c;     
-  --line:#2c3d2c;     
-  --text:#eef0dc;      
-  --muted:#b6cf9c;     
-  --green:#a6cc7b;    
+  --bg:#141c14;
+  --side:#101710;
+  --card:#1c281c;
+  --line:#2c3d2c;
+  --text:#eef0dc;
+  --muted:#b6cf9c;
+  --green:#a6cc7b;
   --green-d:#8fb865;
-  --pink:#f49ac2;    
+  --pink:#f49ac2;
 }
 
-{box-sizing:border-box}
+*{
+  box-sizing:border-box
+}
 
 body{
   margin:0;
@@ -31,7 +33,7 @@ body{
   color:var(--text)
 }
 
-// sedebar //
+/* Sidebar */
 .side{
   width:230px;
   background:var(--side);
@@ -62,7 +64,8 @@ body{
   display:block;
   padding:12px 22px;
   color:var(--text);
-  text-decoration:none;font-weight:700;
+  text-decoration:none;
+  font-weight:700;
   font-size:14px
 }
 
@@ -88,8 +91,8 @@ body{
   border-radius:999px;
   background:transparent;
   color:var(--pink);
-  font:inherit;f
-  ont-weight:700;
+  font:inherit;
+  font-weight:700;
   cursor:pointer
 }
 
@@ -98,7 +101,7 @@ body{
   color:#2a1220
 }
 
-// konten
+/* Konten */
 .main{
   flex:1;
   padding:20px;
@@ -108,7 +111,8 @@ body{
 .topbar{
   background:var(--card);
   border:1px solid var(--line);
-  border-radius:14px;padding:16px 24px;
+  border-radius:14px;
+  padding:16px 24px;
   display:flex;
   justify-content:space-between;
   align-items:center;
@@ -178,7 +182,6 @@ tr:hover td{
   background:#202e20
 }
 
-
 /* Tombol */
 .btn{
   display:inline-block;
@@ -219,6 +222,7 @@ tr:hover td{
   background:var(--green);
   color:#1a2a12
 }
+
 .btn-gray{
   background:transparent;
   border:1px solid var(--line);
@@ -239,7 +243,7 @@ tr:hover td{
   gap:6px
 }
 
-/Form
+/* Form */
 label{
   display:block;
   margin:14px 0 5px;
@@ -255,7 +259,6 @@ input[type=number],
 input[type=url],
 input[type=file],
 select,
-
 textarea{
   width:100%;
   padding:10px;
@@ -268,7 +271,6 @@ textarea{
 
 input:focus,
 select:focus,
-
 textarea:focus{
   outline:2px solid var(--green);
   border-color:var(--green)
@@ -287,9 +289,7 @@ img.thumb{
   border-radius:10px
 }
 
-
-/jumlahdata/
-
+/* Jumlah data */
 .stats{
   display:grid;
   grid-template-columns:repeat(auto-fit,minmax(160px,1fr));
@@ -301,7 +301,8 @@ img.thumb{
   background:var(--card);
   border:1px solid var(--line);
   border-top:4px solid var(--pink);
-  border-radius:14px;padding:18px;
+  border-radius:14px;
+  padding:18px;
   text-align:center;
   color:var(--muted)
 }
@@ -312,10 +313,9 @@ img.thumb{
   font-size:34px;
   font-weight:800;
   color:var(--green)
-
 }
 
-/pesan/
+/* Pesan */
 .alert{
   padding:10px 14px;
   border-radius:10px;
@@ -328,16 +328,21 @@ img.thumb{
   border:1px solid #3a5530
 }
 
-
 .err{
   background:#3a1f2c;
   color:var(--pink);
   border:1px solid #5a2f45
 }
 
-@media(max-width:700px)
-{body{flex-direction:column}.side{width:100%}}
-
+/* HP */
+@media(max-width:700px){
+  body{
+    flex-direction:column
+  }
+  .side{
+    width:100%
+  }
+}
 </style>
 </head>
 <body>
@@ -359,14 +364,11 @@ img.thumb{
 
 <div class="main">
   <div class="topbar">
-  
     <span>Halo admin</span>
   </div>
 
-  @if(session('success'))<div class="alert ok">{{ session('success') }}</div>
-  @endif
-  @if(session('error'))<div class="alert err">{{ session('error') }}</div>
-  @endif
+  @if(session('success'))<div class="alert ok">{{ session('success') }}</div>@endif
+  @if(session('error'))<div class="alert err">{{ session('error') }}</div>@endif
 
   @yield('content')
 </div>
